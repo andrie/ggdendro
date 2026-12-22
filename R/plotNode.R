@@ -38,22 +38,22 @@ plotNode <-  function (x1, x2, subtree, type, center, leaflab, dLeaf, nodePar,
         rep(if (nam %in%  names(L)) L[[nam]] else default, length.out = indx)[indx]
       asTxt <- function(x) if (is.character(x) || is.expression(x) ||  is.null(x))  x else as.character(x)
       i <- if (inner || hasP)  1 else 2
-      if (!is.null(nPar)) {
-        pch <- Xtract("pch", nPar, default = 1L:2, i)
-        cex <- Xtract("cex", nPar, default = c(1, 1), i)
-        col <- Xtract("col", nPar, default = par("col"), 
-                      i)
-        bg <- Xtract("bg", nPar, default = par("bg"), i)
-        points(if (horiz) 
-          cbind(yTop, xTop)
-          else cbind(xTop, yTop), pch = pch, bg = bg, col = col, 
-          cex = cex)
-      }
+      # if (!is.null(nPar)) {
+      #   pch <- Xtract("pch", nPar, default = 1L:2, i)
+      #   cex <- Xtract("cex", nPar, default = c(1, 1), i)
+      #   col <- Xtract("col", nPar, default = par("col"), 
+      #                 i)
+      #   bg <- Xtract("bg", nPar, default = par("bg"), i)
+      #   points(if (horiz) 
+      #     cbind(yTop, xTop)
+      #     else cbind(xTop, yTop), pch = pch, bg = bg, col = col, 
+      #     cex = cex)
+      # }
       if (leaflab == "textlike") 
         p.col <- Xtract("p.col", nPar, default = "white",  i)
-      lab.col <- Xtract("lab.col", nPar, default = par("col"),  i)
+      # lab.col <- Xtract("lab.col", nPar, default = par("col"),  i)
       lab.cex <- Xtract("lab.cex", nPar, default = c(1, 1),  i)
-      lab.font <- Xtract("lab.font", nPar, default = par("font"),  i)
+      # lab.font <- Xtract("lab.font", nPar, default = par("font"),  i)
       lab.xpd <- Xtract("xpd", nPar, default = c(TRUE, TRUE),  i)
       if (is.leaf(subtree)) {
         if (leaflab == "perpendicular") {
@@ -92,13 +92,13 @@ plotNode <-  function (x1, x2, subtree, type, center, leaflab, dLeaf, nodePar,
           xBot <- if (center) 
             mean(bx$limit[k:(k + 1)])
           else bx$limit[k] + .midDend(child)
-          hasE <- !is.null(ePar <- attr(child, "edgePar"))
-          if (!hasE) 
-            ePar <- edgePar
-          i <- if (!is.leaf(child) || hasE)  1 else 2
-          col <- Xtract("col", ePar, default = par("col"),  i)
-          lty <- Xtract("lty", ePar, default = par("lty"),  i)
-          lwd <- Xtract("lwd", ePar, default = par("lwd"),  i)
+          # hasE <- !is.null(ePar <- attr(child, "edgePar"))
+          # if (!hasE) 
+          #   ePar <- edgePar
+          # i <- if (!is.leaf(child) || hasE)  1 else 2
+          # col <- Xtract("col", ePar, default = par("col"),  i)
+          # lty <- Xtract("lty", ePar, default = par("lty"),  i)
+          # lwd <- Xtract("lwd", ePar, default = par("lwd"),  i)
           if (type == "triangle") {
             # segmentsHV(xTop, yTop, xBot, yBot)
             # segmentsHV(xTop, yTop, xBot, yBot)
